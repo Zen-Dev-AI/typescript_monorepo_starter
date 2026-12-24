@@ -31,6 +31,9 @@
         "!packages/db/drizzle/**"
       ]
     },
+    "//#docs:check": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/dist/**", "!**/.output/**"]
+    },
     "test": {
       "dependsOn": ["^build"]
     },

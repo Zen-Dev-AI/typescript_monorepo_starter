@@ -4,24 +4,8 @@ A lean, production-ready TypeScript monorepo starter using **Turborepo**, **pnpm
 
 Includes a complete end-to-end **Todos CRUD** vertical slice using TanStack Query (`@tanstack/react-query`) and TanStack Form (`@tanstack/react-form`), plus structured Pino logging, `helmet`, graceful shutdown, and `/health` + `/health/ready` checks.
 
-## Quick Start
-
-```bash
-pnpm install
-docker compose up -d
-pnpm db:migrate
-pnpm dev
-```
-
-- Web app: `http://localhost:3000`
-- API server: `http://localhost:3001`
-
 ## Documentation
 
-See the [`docs/`](./docs/README.md) directory for full guides:
-
-- [Getting Started](./docs/getting-started.md)
-- [Running Locally](./docs/running-locally.md)
-- [Architecture](./docs/architecture.md)
-- [Adding a Feature](./docs/adding-a-feature.md)
-- [Testing](./docs/testing.md)
+- [Getting Started](./docs/getting-started.md): install, configure and run it.
+- [`docs/`](./docs/README.md): running, architecture, testing and adding a feature.
+- [`concepts/`](./concepts/README.md): the ideas behind the starter, and what to read in order to learn it.

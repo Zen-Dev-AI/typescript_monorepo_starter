@@ -2,35 +2,9 @@
 
 This guide covers everything needed to run, inspect, reset, and troubleshoot the monorepo on your local machine.
 
-## Prerequisites
-
-- **Node.js `>= 22.0.0`** — check with `node -v`
-- **pnpm `10.x`** — check with `pnpm -v` (or enable via `corepack enable`)
-- **Docker** with Docker Compose v2 — check with `docker compose version`
-
----
-
 ## 1. Environment Files
 
-The monorepo reads `.env` files per workspace. Copy all four templates before starting:
-
-**macOS / Linux:**
-
-```bash
-cp .env.example .env
-cp packages/db/.env.example packages/db/.env
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env
-```
-
-**Windows (PowerShell):**
-
-```powershell
-Copy-Item .env.example .env
-Copy-Item packages/db/.env.example packages/db/.env
-Copy-Item apps/api/.env.example apps/api/.env
-Copy-Item apps/web/.env.example apps/web/.env
-```
+Install the prerequisites and copy the four `.env` templates as in [Getting Started](./getting-started.md#2-configure-environment-variables).
 
 ### Default Local Ports & URLs
 
