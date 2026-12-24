@@ -14,7 +14,9 @@ All workspaces use ESM (`"type": "module"`) and link internal packages via pnpm'
 │   ├── contracts/           # @repo/contracts — Zod v4 schemas & inferred TS types
 │   ├── db/                  # @repo/db — Drizzle ORM schema, client, migrations
 │   └── typescript-config/   # @repo/typescript-config — Shared tsconfig presets
-├── docs/                    # Project documentation
+├── concepts/                # The ideas behind the starter (start at concepts/README.md)
+├── docs/                    # Running the project, and high-level dev docs
+├── scripts/                 # check-docs.mjs (pnpm docs:check)
 ├── docker-compose.yml       # Local PostgreSQL 16
 ├── pnpm-workspace.yaml      # pnpm workspace & native addon build allowlist
 └── turbo.json               # Turborepo task pipeline

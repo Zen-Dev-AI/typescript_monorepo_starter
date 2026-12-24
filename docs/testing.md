@@ -6,20 +6,7 @@ This monorepo combines **Vitest 4** for fast unit tests and **Playwright** for e
 
 - Configured in `apps/api/vitest.config.ts` with `globals: true` and Vite 8 `resolve.tsconfigPaths: true`.
 - Unit tests live alongside source files as `*.spec.ts` (excluded from production builds by `apps/api/tsconfig.build.json`).
-- **Database tests use PGlite** (Postgres compiled to WASM, in memory). `createTestDb()` from `@repo/db/testing` returns a fully migrated Drizzle `db`, a `reset()` that empties every table, and `close()`. No Docker needed:
-
-  ```ts
-  import { createTestDb, type TestDb } from '@repo/db/testing';
-
-  let testDb: TestDb;
-  beforeAll(async () => {
-    testDb = await createTestDb();
-  });
-  afterAll(() => testDb.close());
-  beforeEach(() => testDb.reset());
-  ```
-
-  Reference: `apps/api/src/todos/todos.service.spec.ts`. `@repo/db/testing` is a separate entry point, so production code never loads PGlite; a workspace that uses it adds `@electric-sql/pglite` as a devDependency.
+- **Database tests use PGlite** (Postgres compiled to WASM, in memory). `createTestDb()` from `@repo/db/testing` returns a fully migrated Drizzle `db`, a `reset()` that empties every table, and `close()`. No Docker needed. The [todos README](../apps/api/src/todos/README.md#tests-run-real-sql-with-no-docker) shows the setup. `@repo/db/testing` is a separate entry point, so production code never loads PGlite; a workspace that uses it adds `@electric-sql/pglite` as a devDependency.
 
 Run all unit tests via Turborepo:
 

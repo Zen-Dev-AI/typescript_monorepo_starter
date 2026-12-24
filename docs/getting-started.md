@@ -4,9 +4,9 @@ For a full walkthrough of local Docker Postgres management, running individual w
 
 ## Prerequisites
 
-- **Node.js** `>= 22.0.0`
-- **pnpm** `10.x` (managed via `packageManager` in root `package.json`)
-- **Docker** & **Docker Compose** (for local PostgreSQL)
+- **Node.js** `>= 22.0.0`: check with `node -v`
+- **pnpm** `10.x`, pinned by `packageManager` in the root `package.json`: check with `pnpm -v`, or run `corepack enable`
+- **Docker** with Docker Compose v2, for local PostgreSQL: check with `docker compose version`
 
 ## 1. Install Dependencies
 

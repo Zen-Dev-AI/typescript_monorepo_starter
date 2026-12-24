@@ -42,6 +42,15 @@ Guidelines for coding agents and contributors working in this monorepo.
    - `components/`: components shared across pages. `components/ui/` holds shadcn primitives and `components/layouts/` the app shell.
    - `styles/globals.css` holds Tailwind and the shadcn theme; `generated/routeTree.gen.ts` is generated, never edit it.
 
+## Docs
+
+Keep each fact in one place and link to it. Check docs against the code when you change either.
+
+- `docs/`: running the project, plus a few high-level dev docs. Commands only, no source code.
+- `concepts/`: the ideas, readable without the code. `concepts/README.md` is the start page (reading order, rebuild exercises); each page ends with questions whose answers are in `<details>`. No source code; a short made-up example goes in a fence labelled `illustration`.
+- `README.md` in each main feature folder (example: `apps/api/src/todos/README.md`): files, data flow, key code, what's not obvious, and a "Try it". All source snippets live here, about 100 lines per README.
+- Put a line like ``From `todos.service.ts`:`` (relative to the README, or from the repo root) before each snippet. A snippet must match its file as one continuous run of lines; mark a skipped part with `// ...`. `pnpm turbo docs:check` fails on a stale snippet, code in `docs/` or `concepts/`, or a broken link or anchor.
+
 ## Verification Commands
 
 Run from the repository root before finishing any change:
@@ -51,6 +60,7 @@ pnpm turbo build
 pnpm turbo typecheck
 pnpm turbo lint
 pnpm turbo format:check
+pnpm turbo docs:check
 pnpm turbo test
 ```
 
